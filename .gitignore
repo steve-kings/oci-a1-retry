@@ -1,0 +1,4 @@
+result.txt
+*.pem
+.env
+__pycache__/
