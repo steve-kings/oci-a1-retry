@@ -1,6 +1,7 @@
 """Try once to launch an Always Free A1 VM. Exit 0 = nothing to do / still waiting, writes result.txt on success."""
 import os
 import sys
+import time
 import oci
 
 E = os.environ
@@ -37,7 +38,9 @@ if existing_a1():
     print("An A1 instance already exists - nothing to do.")
     sys.exit(0)
 
-for ocpus, mem in TRY_CONFIGS:
+for n, (ocpus, mem) in enumerate(TRY_CONFIGS):
+    if n:
+        time.sleep(30)
     details = oci.core.models.LaunchInstanceDetails(
         compartment_id=E["OCI_TENANCY"],
         availability_domain=E["OCI_AD"],
